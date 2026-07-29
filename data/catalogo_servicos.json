@@ -1,0 +1,116 @@
+[
+  {
+    "nome": "Limpeza de Pele",
+    "categoria": "Cuidados de Rosto",
+    "descricao": "Tratamento facial para limpeza e renovação da pele.",
+    "preco": 35
+  },
+  {
+    "nome": "Limpeza de Pele com Extração",
+    "categoria": "Cuidados de Rosto",
+    "descricao": "Limpeza facial profunda com extração de impurezas.",
+    "preco": 40
+  },
+  {
+    "nome": "Mini Facial",
+    "categoria": "Cuidados de Rosto",
+    "descricao": "Tratamento facial rápido para hidratação e cuidado da pele.",
+    "preco": 20
+  },
+  {
+    "nome": "Massagem Facial",
+    "categoria": "Cuidados de Rosto",
+    "descricao": "Massagem relaxante e estimulante para o rosto.",
+    "preco": 20
+  },
+  {
+    "nome": "Microagulhamento",
+    "categoria": "Cuidados de Rosto",
+    "descricao": "Tratamento estético para estimular a renovação da pele.",
+    "preco": 40
+  },
+  {
+    "nome": "Peeling Químico",
+    "categoria": "Cuidados de Rosto",
+    "descricao": "Tratamento com ácidos para renovação da pele.",
+    "preco": "Sob Consulta"
+  },
+  {
+    "nome": "Depilação Laser",
+    "categoria": "Depilação",
+    "descricao": "Remoção de pelos através de tecnologia laser.",
+    "preco": 55
+  },
+  {
+    "nome": "Epilação Completa",
+    "categoria": "Depilação",
+    "descricao": "Remoção completa de pelos em várias zonas.",
+    "preco": 32
+  },
+  {
+    "nome": "Design com Henna",
+    "categoria": "Sobrancelhas",
+    "descricao": "Design de sobrancelhas com aplicação de henna.",
+    "preco": 15
+  },
+  {
+    "nome": "Lifting de Pestanas",
+    "categoria": "Pestanas",
+    "descricao": "Curvatura e valorização das pestanas naturais.",
+    "preco": 25
+  },
+  {
+    "nome": "Lifting de Sobrancelhas",
+    "categoria": "Sobrancelhas",
+    "descricao": "Tratamento para alinhar e levantar os pelos da sobrancelha.",
+    "preco": 15
+  },
+  {
+    "nome": "Aplicação de Gel S/M",
+    "categoria": "Unhas",
+    "descricao": "Extensão de unhas em gel tamanho curto/médio.",
+    "preco": "A partir de 30"
+  },
+  {
+    "nome": "Aplicação de Gel L/XL",
+    "categoria": "Unhas",
+    "descricao": "Extensão de unhas em gel tamanho longo/extra longo.",
+    "preco": "A partir de 35"
+  },
+  {
+    "nome": "Manutenção de Gel S/M",
+    "categoria": "Unhas",
+    "descricao": "Manutenção de unhas de gel tamanho curto/médio.",
+    "preco": "A partir de 21"
+  },
+  {
+    "nome": "Manicure com Verniz Gel",
+    "categoria": "Unhas",
+    "descricao": "Manicure com aplicação de verniz gel.",
+    "preco": 16
+  },
+  {
+    "nome": "Pedicure com Verniz Gel",
+    "categoria": "Unhas",
+    "descricao": "Tratamento de pés com aplicação de verniz gel.",
+    "preco": 25
+  },
+  {
+    "nome": "Remoção de Gel",
+    "categoria": "Unhas",
+    "descricao": "Remoção segura de unhas de gel.",
+    "preco": 10
+  },
+  {
+    "nome": "Remoção de Gelinho",
+    "categoria": "Unhas",
+    "descricao": "Remoção de verniz gel.",
+    "preco": 5
+  },
+  {
+    "nome": "Nail Art Desenhada",
+    "categoria": "Extras",
+    "descricao": "Decoração personalizada de unhas.",
+    "preco": "A partir de 3"
+  }
+]

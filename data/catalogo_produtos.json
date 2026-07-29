@@ -1,0 +1,98 @@
+[
+  {
+    "nome": "La Roche-Posay Effaclar Gel Purificante",
+    "marca": "La Roche-Posay",
+    "categoria": "Limpeza facial",
+    "tipo_pele": "Oleosa e acneica",
+    "descricao": "Gel de limpeza que remove impurezas e excesso de oleosidade sem ressecar.",
+    "preco": 16.90
+  },
+  {
+    "nome": "CeraVe Foaming Cleanser",
+    "marca": "CeraVe",
+    "categoria": "Limpeza facial",
+    "tipo_pele": "Normal a oleosa",
+    "descricao": "Limpeza suave com ceramidas e niacinamida para controlar oleosidade.",
+    "preco": 12.50
+  },
+  {
+    "nome": "The Ordinary Niacinamide 10% + Zinc 1%",
+    "marca": "The Ordinary",
+    "categoria": "Sérum",
+    "tipo_pele": "Oleosa, acneica",
+    "descricao": "Sérum que ajuda a reduzir oleosidade e melhorar a aparência dos poros.",
+    "preco": 7.90
+  },
+  {
+    "nome": "La Roche-Posay Effaclar Duo+M",
+    "marca": "La Roche-Posay",
+    "categoria": "Tratamento acne",
+    "tipo_pele": "Oleosa e com imperfeições",
+    "descricao": "Tratamento hidratante anti-imperfeições para pele oleosa.",
+    "preco": 19.90
+  },
+  {
+    "nome": "Avène Cleanance Gel Limpeza",
+    "marca": "Avène",
+    "categoria": "Limpeza facial",
+    "tipo_pele": "Oleosa",
+    "descricao": "Gel purificante indicado para pele oleosa com tendência acneica.",
+    "preco": 15.80
+  },
+  {
+    "nome": "Bioderma Sébium Gel Moussant",
+    "marca": "Bioderma",
+    "categoria": "Limpeza facial",
+    "tipo_pele": "Oleosa",
+    "descricao": "Gel de limpeza que regula a produção de sebo.",
+    "preco": 14.50
+  },
+  {
+    "nome": "Eucerin DermoPure Oil Control Hidratante",
+    "marca": "Eucerin",
+    "categoria": "Hidratação",
+    "tipo_pele": "Oleosa e acneica",
+    "descricao": "Hidratante leve com controlo de oleosidade.",
+    "preco": 18.90
+  },
+  {
+    "nome": "Vichy Normaderm Phytosolution",
+    "marca": "Vichy",
+    "categoria": "Tratamento",
+    "tipo_pele": "Oleosa com acne",
+    "descricao": "Ajuda a reduzir imperfeições e excesso de brilho.",
+    "preco": 21.90
+  },
+  {
+    "nome": "ISDIN Fusion Water SPF50",
+    "marca": "ISDIN",
+    "categoria": "Protetor solar",
+    "tipo_pele": "Todos os tipos de pele",
+    "descricao": "Protetor solar facial leve, ideal para uso diário.",
+    "preco": 24.90
+  },
+  {
+    "nome": "Bioderma Photoderm Aquafluide SPF50+",
+    "marca": "Bioderma",
+    "categoria": "Protetor solar",
+    "tipo_pele": "Oleosa",
+    "descricao": "Proteção solar alta com acabamento mate.",
+    "preco": 18.70
+  },
+  {
+    "nome": "Paula's Choice Skin Perfecting 2% BHA Liquid",
+    "marca": "Paula's Choice",
+    "categoria": "Esfoliante químico",
+    "tipo_pele": "Oleosa e poros dilatados",
+    "descricao": "Ácido salicílico para ajudar nos poros e pontos negros.",
+    "preco": 35.00
+  },
+  {
+    "nome": "Clinique Moisture Surge 100H",
+    "marca": "Clinique",
+    "categoria": "Hidratação",
+    "tipo_pele": "Desidratada ou mista",
+    "descricao": "Gel hidratante leve sem sensação oleosa.",
+    "preco": 38.00
+  }
+]
