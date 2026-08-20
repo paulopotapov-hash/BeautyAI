@@ -1,28 +1,54 @@
 from app.client import client
 from services.assistente import criar_contexto
+from services.interpretador_acoes import interpretar_acao
 
-historico = []
+# Histórico por sessão, não uma lista global partilhada por todos os
+# clientes do processo. A versão anterior usava uma única lista ao
+# nível do módulo: se este código alguma vez servir mais do que um
+# utilizador em simultâneo (a própria secção "Trabalho futuro" do
+# README menciona Interface Web e API REST), a conversa de um cliente
+# vazava para o histórico de outro. `session_id="default"` mantém o
+# comportamento exato de antes para quem usa isto via main.py (CLI de
+# um único utilizador), sem quebrar nada.
+_sessoes: dict[str, list[str]] = {}
+
+MENSAGEM_MARCACAO = (
+    "Neste momento não consigo efetuar marcações diretamente, mas posso "
+    "fornecer todas as informações sobre o serviço. Para marcar deverá "
+    "contactar diretamente a OP Beauty Studio."
+)
 
 
-def responder(pergunta):
+def responder(pergunta, session_id="default"):
 
-    global historico
+    historico = _sessoes.setdefault(session_id, [])
 
     # Guarda apenas a mensagem limpa do cliente
     historico.append(pergunta)
 
-    # Junta perguntas anteriores para pesquisa semântica
-    pesquisa = " ".join(historico)
+    intent = interpretar_acao(pergunta)
 
-    contexto = criar_contexto(pesquisa)
+    if intent == "marcacao":
+        # Atalho determinístico em código, não só uma instrução no
+        # prompt: a regra de negócio "nunca fingir que fez uma
+        # marcação" deixa de depender do modelo obedecer à instrução
+        # sempre que for chamado -- fica garantida antes de o LLM
+        # sequer ser invocado. Também poupa uma pesquisa semântica e
+        # uma chamada ao LLM desnecessárias.
+        resposta = MENSAGEM_MARCACAO
+    else:
+        # Junta perguntas anteriores para pesquisa semântica
+        pesquisa = " ".join(historico)
 
-    conversa = "\n".join(
-        f"Cliente: {msg}" for msg in historico
-    )
+        contexto = criar_contexto(pesquisa, intent)
 
-    primeira_mensagem = len(historico) == 1
+        conversa = "\n".join(
+            f"Cliente: {msg}" for msg in historico
+        )
 
-    prompt = f"""
+        primeira_mensagem = len(historico) == 1
+
+        prompt = f"""
 És o BeautyAI da OP Beauty Studio.
 
 És uma consultora profissional de estética e cosmética.
@@ -84,17 +110,12 @@ MARCAÇÕES
 
 A intenção de marcação tem prioridade máxima.
 
-Se a última mensagem for:
-- Quero marcar
-- Quero agendar
-- Posso marcar
-- Quero fazer marcação
-
+Se a última mensagem for sobre marcar, agendar ou reservar,
 não voltes a explicar o serviço anterior.
 
 Responde apenas:
 
-"Neste momento não consigo efetuar marcações diretamente, mas posso fornecer todas as informações sobre o serviço. Para marcar deverá contactar diretamente a OP Beauty Studio."
+"{MENSAGEM_MARCACAO}"
 
 Nunca digas:
 - Vou marcar.
@@ -142,15 +163,15 @@ Responde apenas à última mensagem do cliente.
 Escreve apenas a resposta final.
 """
 
-    resposta = client.generate_content(
-        model="qwen2.5:7b",
-        contents=prompt
-    )
+        resposta = client.generate_content(
+            model="qwen2.5:7b",
+            contents=prompt
+        )
 
     historico.append(resposta)
 
     # Mantém a memória curta
     if len(historico) > 12:
-        historico = historico[-12:]
+        del historico[:-12]
 
     return resposta

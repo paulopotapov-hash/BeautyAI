@@ -16,7 +16,7 @@ def criar_base():
 
     try:
         client.delete_collection("beautyai")
-    except:
+    except Exception:
         pass
 
     collection = client.get_or_create_collection("beautyai")

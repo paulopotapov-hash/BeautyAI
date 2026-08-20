@@ -68,8 +68,7 @@ Resposta ao utilizador
 BeautyAI/
 
 ├── app/
-│   ├── client.py
-│   └── config.py
+│   └── client.py
 │
 ├── services/
 │   ├── assistente.py
@@ -83,9 +82,12 @@ BeautyAI/
 │   ├── catalogo_servicos.json
 │   └── produtos.txt
 │
-├── chroma_db/
-│
 ├── tests/
+│   ├── test_interpretador_acoes.py
+│   ├── test_assistente.py
+│   ├── test_catalogo.py
+│   ├── test_servicos.py
+│   └── test_chatbot.py
 │
 ├── main.py
 ├── vetordb.py
@@ -109,6 +111,19 @@ BeautyAI/
 5. Essa informação é utilizada para construir um prompt que é enviado ao modelo Qwen 2.5 executado localmente através do Ollama.
 
 6. O modelo gera uma resposta baseada exclusivamente na informação recuperada, reduzindo o risco de inventar produtos, serviços ou preços.
+
+**Nota sobre marcações:** quando a intenção detetada é "marcacao", o pedido nunca chega a ser enviado ao LLM — a resposta ("não posso marcar diretamente, contacte a OP Beauty Studio") é devolvida diretamente pelo código. Isto garante que a regra de negócio "nunca fingir que fez uma marcação" não depende de o modelo obedecer sempre a uma instrução no prompt; o prompt mantém a mesma instrução como camada extra de segurança, para o caso de o interpretador de intenções não apanhar uma formulação fora do habitual.
+
+---
+
+# Testes
+
+```bash
+pip install pytest
+pytest -v
+```
+
+23 testes automatizados: classificação de intenção, construção de contexto (incluindo o encaminhamento por intenção vs. a heurística de palavras-chave original como reserva), delegação à pesquisa semântica, e o comportamento do chatbot — isolamento de histórico por sessão e o atalho de marcação. Correm sem rede nem base vetorial construída (a dependência pesada de `pesquisa_semantica.py` é substituída por um stub nos testes — ver `tests/conftest.py`).
 
 ---
 
@@ -171,6 +186,17 @@ As próximas evoluções previstas para o projeto incluem:
 - Memória persistente entre conversas.
 - Integração com bases de dados reais.
 - Suporte para múltiplas empresas.
+
+---
+
+# Nota sobre correções recentes
+
+Durante uma revisão de código foram encontradas e corrigidas as seguintes questões:
+
+- **Histórico de conversa partilhado globalmente** — antes desta correção, todos os clientes do processo partilhavam a mesma lista de histórico (um bug real que só ficaria visível ao adicionar uma interface multi-utilizador, exatamente um dos itens de "Trabalho futuro" acima). Agora o histórico é isolado por `session_id`, mantendo o comportamento anterior para quem usa `main.py` (CLI de utilizador único).
+- **`app/config.py` removido** — exigia uma `GEMINI_API_KEY` nunca usada em lado nenhum do código; resíduo de uma versão anterior que usava a API do Gemini, antes de o projeto passar a usar exclusivamente Ollama local.
+- **Pasta `chroma_db/` removida do repositório** — estava committada mas o código real liga sempre a uma pasta `vectordb/` (corretamente ignorada pelo Git); `chroma_db/` nunca foi lida nem escrita por nada.
+- **`interpretador_acoes.py` estava escrito mas nunca era chamado** — o README já descrevia isto como parte do fluxo, mas o código não correspondia. Agora está realmente ligado ao `chatbot.py`.
 
 ---
 

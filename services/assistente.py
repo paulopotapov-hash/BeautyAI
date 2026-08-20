@@ -2,28 +2,38 @@ from services.catalogo import procurar_produtos
 from services.servicos import procurar_servicos
 
 
-def criar_contexto(pergunta):
+def criar_contexto(pergunta, intent=None):
 
     texto = pergunta.lower()
 
     procurar_produtos_catalogo = True
     procurar_servicos_catalogo = True
 
-    # Se a pergunta for claramente sobre unhas,
-    # não enviar produtos de skincare.
-    palavras_unhas = [
-        "unha",
-        "unhas",
-        "gel",
-        "gelinho",
-        "verniz",
-        "pedicure",
-        "manicure",
-        "nail"
-    ]
-
-    if any(p in texto for p in palavras_unhas):
+    if intent == "servico":
+        # O interpretador de intenções já sabe que isto é sobre um
+        # serviço (manutenção, remoção, nail art, etc.) -- não precisa
+        # de adivinhar outra vez pela lista de palavras-chave abaixo.
         procurar_produtos_catalogo = False
+    elif intent == "produto":
+        procurar_servicos_catalogo = False
+    else:
+        # Sem intenção classificada (ou intenção "geral"/"preco"):
+        # mantém a heurística original por palavras-chave como
+        # fallback -- continua a servir chamadas diretas a
+        # criar_contexto() sem passar por interpretar_acao() primeiro.
+        palavras_unhas = [
+            "unha",
+            "unhas",
+            "gel",
+            "gelinho",
+            "verniz",
+            "pedicure",
+            "manicure",
+            "nail"
+        ]
+
+        if any(p in texto for p in palavras_unhas):
+            procurar_produtos_catalogo = False
 
     produtos = procurar_produtos(pergunta) if procurar_produtos_catalogo else []
     servicos = procurar_servicos(pergunta) if procurar_servicos_catalogo else []
